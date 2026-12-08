@@ -1,5 +1,5 @@
 # config valid only for current version of Capistrano
-lock '3.18.1'
+lock '3.20.1'
 
 set :ssh_options, { forward_agent: true, port: 39_168 }
 set :application, 'webgate.pro'

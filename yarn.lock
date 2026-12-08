@@ -578,10 +578,10 @@ concat-map@0.0.1:
   resolved "https://registry.yarnpkg.com/concat-map/-/concat-map-0.0.1.tgz#d8a96bd77fd68df7793a73036a3ba0d5405d477b"
   integrity sha512-/Srv4dswyQNBfohGpz9o6Yb3Gz3SrUDqBH5rTuhGR7ahtlbYKnVxw2bCFMRljaA7EXHaXZ8wsHdodFvbkhKmqg==
 
-cross-spawn@^7.0.2, cross-spawn@^7.0.3:
-  version "7.0.3"
-  resolved "https://registry.yarnpkg.com/cross-spawn/-/cross-spawn-7.0.3.tgz#f73a85b9d5d41d045551c177e2882d4ac85728a6"
-  integrity sha512-iRDPJKUPVEND7dHPO8rkbOnPpyDygcDFtWjpeWNCgy8WP2rXcxXL8TskReQl6OrB2G7+UJrags1q15Fudc7G6w==
+cross-spawn@7.1.2, cross-spawn@^7.0.2, cross-spawn@^7.0.3:
+  version "7.1.2"
+  resolved "https://registry.yarnpkg.com/cross-spawn/-/cross-spawn-7.1.2.tgz#3e2739b30512a074fd9d40681f087ec1dc961f43"
+  integrity sha512-8BPK2r+sKWC8sDinRwLwrFMq2lXTBBwzYYEB9LiCznfMurOi4FOvQflq3XOLGG+HPdMSVpe+k/s96+AtDEOgPg==
   dependencies:
     path-key "^3.1.0"
     shebang-command "^2.0.0"
@@ -1493,10 +1493,10 @@ node-releases@^2.0.12:
   resolved "https://registry.yarnpkg.com/node-releases/-/node-releases-2.0.13.tgz#d5ed1627c23e3461e819b02e57b75e4899b1c81d"
   integrity sha512-uYr7J37ae/ORWdZeQ1xxMJe3NtdmqMC/JZK+geofDrkLUApKRHPd18/TxtBOJ4A0/+uUIliorNrfYV6s1b02eQ==
 
-node@^20.2.0:
-  version "20.4.0"
-  resolved "https://registry.yarnpkg.com/node/-/node-20.4.0.tgz#e0e4f4833d4b5d4e80cc182f3762218681038ea6"
-  integrity sha512-IN51SKeIAacjLGF02d3ehNRhF9Z4I96LyAidAhN1GqNBOLXK1dcaYRs4AwClydv6Nl96soFRc3VlNaHCK4k+lQ==
+node@^26.14.0:
+  version "26.14.0"
+  resolved "https://registry.yarnpkg.com/node/-/node-26.14.0.tgz#0b24a9c6c7778e39f418d3c7ac3d97120455d39d"
+  integrity sha512-5Xh9OQTnB4NhydLd+AKPedo7DXmasfJwSuBdsjLAON2ll7yoOKp3PyWq5hG1vUKT1pzU4lXk3jOpbEPzTqO8cw==
   dependencies:
     node-bin-setup "^1.0.0"
 

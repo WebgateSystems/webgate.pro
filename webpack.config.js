@@ -13,8 +13,8 @@ module.exports = {
   mode: "production",
   devtool: "source-map",
   entry: {
-    application: "./app/javascript/application.js",
-    application_admin: "./app/javascript/admin.js"
+    application: "./app/assets/javascripts/application.js",
+    admin: "./app/assets/javascripts/admin.js"
   },
   output: {
     filename: "[name].js",
