@@ -10,9 +10,9 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.0].define(version: 2025_12_25_000000) do
+ActiveRecord::Schema[8.1].define(version: 2025_12_25_000000) do
   # These are extensions that must be enabled in order to support this database
-  enable_extension "plpgsql"
+  enable_extension "pg_catalog.plpgsql"
 
   create_table "blacklists", force: :cascade do |t|
     t.string "ip", null: false
@@ -261,5 +261,4 @@ ActiveRecord::Schema[7.0].define(version: 2025_12_25_000000) do
     t.index ["last_logout_at", "last_activity_at"], name: "index_users_on_last_logout_at_and_last_activity_at"
     t.index ["remember_me_token"], name: "index_users_on_remember_me_token"
   end
-
 end

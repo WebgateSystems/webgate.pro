@@ -1,20 +1,23 @@
 source 'https://rubygems.org'
 
-gem 'pg'
-gem 'puma', '>= 6.4.3'
-# ActiveStorage is not used - all uploads use CarrierWave
-# The activestorage vulnerability (CVE-2025-24293) is "Unknown" criticality, not High/Critical
-gem 'rails', '~> 7.0.8', '>= 7.0.8.7'
+ruby '4.0.10'
 
-gem 'carrierwave', '~> 3.0', '>= 3.0.7'
-gem 'exception_notification', '~> 4.0.1'
+gem 'pg'
+gem 'puma', '>= 7.2.4'
+# ActiveStorage is not loaded. Uploads use CarrierWave.
+gem 'rails', '~> 8.1.4', '>= 8.1.4.1'
+
+gem 'carrierwave', '>= 3.1.4'
+gem 'exception_notification', '>= 5.0.1'
 gem 'geoip'
 gem 'globalize'
 gem 'kaminari'
 gem 'mini_magick', '~> 4.12'
+# Ruby 4 no longer loads benchmark as a default gem. MiniMagick 4 requires it.
+gem 'benchmark'
 gem 'pry'
 gem 'rails-translate-routes'
-gem 'route_translator', '~> 13.1.1'
+gem 'route_translator', '>= 16.2'
 gem 'russian'
 gem 'slim-rails'
 
@@ -22,7 +25,7 @@ gem 'easy_access_gpt', git: 'https://github.com/WebgateSystems/EasyAccessGPT.git
 gem 'interactor'
 
 gem 'bootsnap', require: false
-gem 'tzinfo-data', platforms: %i[mingw mswin x64_mingw jruby]
+gem 'tzinfo-data', platforms: %i[windows jruby]
 
 gem 'autoprefixer-rails'
 gem 'chosen-rails'
@@ -33,15 +36,18 @@ gem 'cocoon'
 gem 'config'
 gem 'dynamic_sitemaps'
 gem 'jbuilder'
-gem 'json'
+gem 'json', '>= 2.19.2'
 gem 'oga'
 gem 'ranked-model'
-gem 'redis'
-gem 'rexml', '>= 3.3.9'
+gem 'redis', '>= 5.0'
+# Transitive gems pinned so bundler-audit stays green without waiting on upstream.
+gem 'loofah', '>= 2.25.3'
+gem 'nokogiri', '>= 1.19.1'
+gem 'rack', '>= 3.2.0'
+gem 'rexml', '>= 3.4.4'
 gem 'select2-rails'
-gem 'sidekiq', '~> 6.5', '>= 6.5.10'
+gem 'sidekiq', '>= 8.1.8'
 gem 'simple_form'
-# sinatra is managed by sidekiq as a dependency
 gem 'sorcery'
 gem 'whenever', require: false
 
@@ -62,9 +68,10 @@ gem 'jquery-rails'
 gem 'jquery-ui-rails', '>= 8.0.0'
 
 group :development do
-  gem 'bundler-audit'
+  gem 'brakeman', require: false
+  gem 'bundler-audit', require: false
   gem 'fasterer', require: false
-  gem 'i18n-tasks', '~> 1.0.13'
+  gem 'i18n-tasks'
   gem 'letter_opener'
   gem 'rack-mini-profiler'
   gem 'rubocop', require: false
@@ -92,7 +99,7 @@ group :test do
   gem 'launchy'
   gem 'selenium-webdriver'
   gem 'shoulda-matchers', '~> 5.0'
-  gem 'simplecov'
+  gem 'simplecov', '~> 0.22.0'
   gem 'spork'
   gem 'timecop'
 end

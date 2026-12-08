@@ -7,9 +7,9 @@ RSpec.describe GptSettings do
     it 'reflects Settings.services.gpt.enabled' do
       prev = Settings.services.gpt.enabled
       Settings.services.gpt.enabled = false
-      expect(described_class.enabled?).to eq(false)
+      expect(described_class.enabled?).to be(false)
       Settings.services.gpt.enabled = true
-      expect(described_class.enabled?).to eq(true)
+      expect(described_class.enabled?).to be(true)
     ensure
       Settings.services.gpt.enabled = prev
     end

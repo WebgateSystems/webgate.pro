@@ -1,5 +1,5 @@
 # Use the official Ruby image as the base image
-FROM ruby:3.2.2
+FROM ruby:4.0.10
 
 # Set the working directory in the container
 WORKDIR /app

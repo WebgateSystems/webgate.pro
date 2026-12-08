@@ -2,13 +2,13 @@ require 'rails_helper'
 
 describe 'Project in admin panel.' do
   let(:user) { create(:user) }
-  let!(:project0) do
+  let!(:listed_project) do
     I18n.with_locale(:en) do
       Project.create(title: 'TestTitle0', content: 'TestContent0', livelink: 'http://test.webgate.pro',
                      collage: Rack::Test::UploadedFile.new(Rails.root.join('app/assets/images/body.jpg').to_s))
     end
   end
-  let!(:project1) do
+  let!(:another_project) do
     I18n.with_locale(:en) do
       Project.create(title: 'TestTitle1', content: 'TestContent1', livelink: 'http://test.webgate.pro',
                      collage: Rack::Test::UploadedFile.new(Rails.root.join('app/assets/images/body.jpg').to_s))

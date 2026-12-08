@@ -49,7 +49,7 @@ module Admin
       @member = Member.find(member_params[:member_id])
       @member.position_position = member_params[:row_position]
       respond_to do |format|
-        @member.save! ? format.json { head :ok } : format.json { head :error }
+        @member.save!(validate: false) ? format.json { head :ok } : format.json { head :error }
         format.html
       end
     end
@@ -68,7 +68,7 @@ module Admin
                                                         technology_id: member_params[:member_technology_id])
       @technologies_member.position_position = member_params[:row_tech_position]
       respond_to do |format|
-        if @technologies_member.save!
+        if @technologies_member.save!(validate: false)
           format.json { head :ok }
         else
           format.json { head :error }

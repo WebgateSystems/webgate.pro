@@ -1,5 +1,5 @@
 describe 'Adding projects to portfolio.' do
-  let!(:project1) do
+  let!(:project_with_collage) do
     I18n.with_locale(:en) do
       Project.create(
         title: 'TestTitle0', content: 'TestContent0', livelink: 'http://test.webgate.pro',
@@ -8,7 +8,7 @@ describe 'Adding projects to portfolio.' do
       )
     end
   end
-  let!(:project2) do
+  let!(:project_without_collage) do
     I18n.with_locale(:en) do
       Project.create(title: 'TestTitle1', content: 'TestContent1', livelink: 'http://test.webgate.pro',
                      publish: true, collage: nil)
@@ -21,18 +21,18 @@ describe 'Adding projects to portfolio.' do
   end
 
   it 'is shows projects with collage' do
-    expect(page).to have_xpath("//img[contains(@src, \"/spec/uploads/project/#{project1.id}\")]")
+    expect(page).to have_xpath("//img[contains(@src, \"/spec/uploads/project/#{project_with_collage.id}\")]")
   end
 
   it 'is shows project title' do
-    expect(page).to have_content project1.title
+    expect(page).to have_content project_with_collage.title
   end
 
   it 'is shows project content' do
-    expect(page).to have_content project1.content
+    expect(page).to have_content project_with_collage.content
   end
 
   it 'does not show projects without collage' do
-    expect(page).not_to have_content project2.title
+    expect(page).not_to have_content project_without_collage.title
   end
 end

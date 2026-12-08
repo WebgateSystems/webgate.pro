@@ -1,0 +1,208 @@
+{
+  "ignored_warnings": [
+    {
+      "warning_type": "Cross-Site Scripting",
+      "warning_code": 2,
+      "fingerprint": "0c3356e6a0607405412015de5318b7078c405478032940858a6eaaf3c2d31e27",
+      "check_name": "CrossSiteScripting",
+      "message": "Unescaped model attribute",
+      "file": "app/views/admin/pages/show.html.slim",
+      "line": 29,
+      "link": "https://brakemanscanner.org/docs/warning_types/cross_site_scripting",
+      "code": "Page.find(params[:id]).content",
+      "render_path": [
+        {
+          "type": "controller",
+          "class": "Admin::PagesController",
+          "method": "show",
+          "line": 11,
+          "file": "app/controllers/admin/pages_controller.rb",
+          "rendered": {
+            "name": "admin/pages/show",
+            "file": "app/views/admin/pages/show.html.slim"
+          }
+        }
+      ],
+      "location": {
+        "type": "template",
+        "template": "admin/pages/show"
+      },
+      "user_input": null,
+      "confidence": "High",
+      "cwe_id": [
+        79
+      ],
+      "note": "HTML z CKEditora w panelu admina, celowo nieescapowany."
+    },
+    {
+      "warning_type": "Cross-Site Scripting",
+      "warning_code": 2,
+      "fingerprint": "16a038004265768d8f409c280b59259db72d40e157efa0eccc6214ae04175ef5",
+      "check_name": "CrossSiteScripting",
+      "message": "Unescaped model attribute",
+      "file": "app/views/admin/members/show.html.slim",
+      "line": 25,
+      "link": "https://brakemanscanner.org/docs/warning_types/cross_site_scripting",
+      "code": "Member.find(params[:id]).description",
+      "render_path": [
+        {
+          "type": "controller",
+          "class": "Admin::MembersController",
+          "method": "show",
+          "line": 13,
+          "file": "app/controllers/admin/members_controller.rb",
+          "rendered": {
+            "name": "admin/members/show",
+            "file": "app/views/admin/members/show.html.slim"
+          }
+        }
+      ],
+      "location": {
+        "type": "template",
+        "template": "admin/members/show"
+      },
+      "user_input": null,
+      "confidence": "High",
+      "cwe_id": [
+        79
+      ],
+      "note": "HTML z CKEditora w panelu admina, celowo nieescapowany."
+    },
+    {
+      "warning_type": "Cross-Site Scripting",
+      "warning_code": 2,
+      "fingerprint": "63f780a425485bb8a1308d17d4a006290d21e35b732baaba2221109910cb547c",
+      "check_name": "CrossSiteScripting",
+      "message": "Unescaped model attribute",
+      "file": "app/views/admin/technologies/show.html.slim",
+      "line": 29,
+      "link": "https://brakemanscanner.org/docs/warning_types/cross_site_scripting",
+      "code": "Technology.find(params[:id]).description",
+      "render_path": [
+        {
+          "type": "controller",
+          "class": "Admin::TechnologiesController",
+          "method": "show",
+          "line": 11,
+          "file": "app/controllers/admin/technologies_controller.rb",
+          "rendered": {
+            "name": "admin/technologies/show",
+            "file": "app/views/admin/technologies/show.html.slim"
+          }
+        }
+      ],
+      "location": {
+        "type": "template",
+        "template": "admin/technologies/show"
+      },
+      "user_input": null,
+      "confidence": "High",
+      "cwe_id": [
+        79
+      ],
+      "note": "HTML z CKEditora w panelu admina, celowo nieescapowany."
+    },
+    {
+      "warning_type": "Cross-Site Scripting",
+      "warning_code": 2,
+      "fingerprint": "706525f88f9c0d38e5d27a3bdcf588f242965fb86520e961e9ab064103de922d",
+      "check_name": "CrossSiteScripting",
+      "message": "Unescaped model attribute",
+      "file": "app/views/admin/projects/show.html.slim",
+      "line": 20,
+      "link": "https://brakemanscanner.org/docs/warning_types/cross_site_scripting",
+      "code": "Project.find(params[:id]).content",
+      "render_path": [
+        {
+          "type": "controller",
+          "class": "Admin::ProjectsController",
+          "method": "show",
+          "line": 13,
+          "file": "app/controllers/admin/projects_controller.rb",
+          "rendered": {
+            "name": "admin/projects/show",
+            "file": "app/views/admin/projects/show.html.slim"
+          }
+        }
+      ],
+      "location": {
+        "type": "template",
+        "template": "admin/projects/show"
+      },
+      "user_input": null,
+      "confidence": "High",
+      "cwe_id": [
+        79
+      ],
+      "note": "HTML z CKEditora w panelu admina, celowo nieescapowany."
+    },
+    {
+      "warning_type": "Cross-Site Scripting",
+      "warning_code": 2,
+      "fingerprint": "71d001c8fbfa9576ac164086359379cb4d1e7f91ecb1b26d978a0e22c1bce9eb",
+      "check_name": "CrossSiteScripting",
+      "message": "Unescaped model attribute",
+      "file": "app/views/admin/members/show.html.slim",
+      "line": 28,
+      "link": "https://brakemanscanner.org/docs/warning_types/cross_site_scripting",
+      "code": "Member.find(params[:id]).education",
+      "render_path": [
+        {
+          "type": "controller",
+          "class": "Admin::MembersController",
+          "method": "show",
+          "line": 13,
+          "file": "app/controllers/admin/members_controller.rb",
+          "rendered": {
+            "name": "admin/members/show",
+            "file": "app/views/admin/members/show.html.slim"
+          }
+        }
+      ],
+      "location": {
+        "type": "template",
+        "template": "admin/members/show"
+      },
+      "user_input": null,
+      "confidence": "High",
+      "cwe_id": [
+        79
+      ],
+      "note": "HTML z CKEditora w panelu admina, celowo nieescapowany."
+    },
+    {
+      "warning_type": "Cross-Site Scripting",
+      "warning_code": 2,
+      "fingerprint": "febb3b08590e82b678521fe57a0ffd75e67f27907f3f09d804c32de7d9348290",
+      "check_name": "CrossSiteScripting",
+      "message": "Unescaped model attribute",
+      "file": "app/views/pages/showbyshortlink.html.slim",
+      "line": 4,
+      "link": "https://brakemanscanner.org/docs/warning_types/cross_site_scripting",
+      "code": "Page.published.with_translations(lang).where(:shortlink => params[:shortlink]).first.content",
+      "render_path": [
+        {
+          "type": "controller",
+          "class": "PagesController",
+          "method": "showbyshortlink",
+          "line": 12,
+          "file": "app/controllers/pages_controller.rb",
+          "rendered": {
+            "name": "pages/showbyshortlink",
+            "file": "app/views/pages/showbyshortlink.html.slim"
+          }
+        }
+      ],
+      "location": {
+        "type": "template",
+        "template": "pages/showbyshortlink"
+      },
+      "user_input": null,
+      "confidence": "High",
+      "cwe_id": [
+        79
+      ],
+      "note": "Treść strony z CKEditora, celowo renderowana jako HTML."
+    }
+  ]
+}

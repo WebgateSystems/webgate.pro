@@ -1,7 +1,7 @@
 FactoryBot.define do
   factory :project do
     title { FFaker::Book.title }
-    shortlink { FFaker::Lorem.word }
+    sequence(:shortlink) { |n| "project-shortlink-#{n}" }
     description { FFaker::Lorem.paragraph }
     keywords { FFaker::Lorem.sentence }
     content { FFaker::Lorem.paragraph }

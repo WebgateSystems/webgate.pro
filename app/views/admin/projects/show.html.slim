@@ -21,7 +21,11 @@
       p
         b= t('activerecord.project.livelink') + ': '
         br
-        = link_to @project.livelink, @project.livelink
+        - url = http_url(@project.livelink)
+        - if url
+          = link_to(@project.livelink, url)
+        - else
+          = @project.livelink
 
       p
         b= t('activerecord.project.collage') + ': '

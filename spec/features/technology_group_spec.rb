@@ -2,12 +2,12 @@ require 'rails_helper'
 
 describe 'technology_group in admin panel.' do
   let(:user) { create(:user) }
-  let!(:technology_group0) do
+  let!(:listed_technology_group) do
     I18n.with_locale(:en) do
       TechnologyGroup.create(title: 'TestTitle0', description: 'Test Description0')
     end
   end
-  let!(:technology_group1) do
+  let!(:another_technology_group) do
     I18n.with_locale(:en) do
       TechnologyGroup.create(title: 'TestTitle1', description: 'Test Description1')
     end

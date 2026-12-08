@@ -5,7 +5,7 @@ class SessionsController < ApplicationController
   def create
     user = login(params[:email], params[:password], params[:remember_me])
     if user
-      redirect_back_or_to admin_root_url, notice: t(:logged_in)
+      redirect_to_before_login_path admin_root_url, notice: t(:logged_in)
     else
       flash[:error] = t(:email_or_password_invalid)
       render :new

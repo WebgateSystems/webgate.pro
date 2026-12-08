@@ -48,7 +48,7 @@ module Admin
       @technology_group = TechnologyGroup.find(technology_group_params[:technology_group_id])
       @technology_group.position_position = technology_group_params[:row_position]
       respond_to do |format|
-        @technology_group.save! ? format.json { head :ok } : format.json { head :error }
+        @technology_group.save!(validate: false) ? format.json { head :ok } : format.json { head :error }
         format.html
       end
     end
@@ -57,7 +57,7 @@ module Admin
       @technology = Technology.find(technology_group_params[:technology_id])
       @technology.position_position = technology_group_params[:row_position]
       respond_to do |format|
-        @technology.save! ? format.json { head :ok } : format.json { head :error }
+        @technology.save!(validate: false) ? format.json { head :ok } : format.json { head :error }
         format.html
       end
     end

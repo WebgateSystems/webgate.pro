@@ -13,9 +13,18 @@ module ApplicationHelper
     (I18n.available_locales.map(&:to_s) - [I18n.locale.to_s]).sort
   end
 
+  def http_url(url)
+    parsed = URI.parse(url.to_s)
+    return unless %w[http https].include?(parsed.scheme&.downcase)
+
+    parsed.to_s
+  rescue URI::InvalidURIError
+    nil
+  end
+
   def tech_link(technology)
     link = technology.link
-    (link.presence || 'javascript:;')
+    link.presence || 'javascript:;'
   end
 
   def compare_path(menu_item)
@@ -25,12 +34,12 @@ module ApplicationHelper
   def main_menu_path(menu_item)
     name = menu_item&.name
     slug_source = name.presence || menu_item&.altlink.presence || ''
-    URI.escape(slug_source.to_s.mb_chars.downcase.to_s)
+    URI.escape(slug_source.to_s.downcase)
   end
 
   def menu_item_active?(menu_item)
-    request.path == compare_path(menu_item) || request.path == "/#{compare_path(menu_item)}" ||
-      request.path == "/#{main_menu_path(menu_item)}"
+    request.path == compare_path(menu_item) || ["/#{compare_path(menu_item)}",
+                                                "/#{main_menu_path(menu_item)}"].include?(request.path)
   end
 
   def url_main(lang)

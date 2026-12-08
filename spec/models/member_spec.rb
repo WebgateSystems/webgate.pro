@@ -33,7 +33,7 @@ describe Member do
       t1 = Technology.create!(title: 'unix', link: 'http://link.com', technology_group: tg1)
       t2 = Technology.create!(title: 'html', link: 'http://link.com', technology_group: tg2)
       member.technologies << [t1, t2]
-      expect(member.technology_groups).to match_array([tg1, tg2])
+      expect(member.technology_groups).to contain_exactly(tg1, tg2)
     end
 
     it 'not return member technology groups' do
@@ -42,7 +42,7 @@ describe Member do
       tg2 = TechnologyGroup.create!(title: 'Frontend')
       t1 = Technology.create!(title: 'unix', link: 'http://link.com', technology_group: tg1)
       member.technologies << t1
-      expect(member.technology_groups).not_to match_array([tg1, tg2])
+      expect(member.technology_groups).not_to contain_exactly(tg1, tg2)
     end
   end
 end

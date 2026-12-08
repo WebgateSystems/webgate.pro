@@ -4,8 +4,7 @@ require 'rails_helper'
 
 RSpec.describe OnTheFlyTranslationCallbacks do
   before do
-    allow(GptSettings).to receive(:enabled?).and_return(true)
-    allow(GptSettings).to receive(:key).and_return('test')
+    allow(GptSettings).to receive_messages(enabled?: true, key: 'test')
     allow_any_instance_of(GptTranslationRepairService).to receive(:call).and_return('X')
     OnTheFlyTranslation.enable!
   end
@@ -119,7 +118,7 @@ RSpec.describe OnTheFlyTranslationCallbacks do
   it 'can infer the parent model from a translation row without calling project/member methods' do
     project = create(:project)
     t = project.translations.find_by(locale: 'pl')
-    expect(t.respond_to?(:project)).to eq(false)
+    expect(t.respond_to?(:project)).to be(false)
 
     # Should not raise when callback tries to fetch parent
     allow_any_instance_of(GptTranslationRepairService).to receive(:call).and_return('NEW')

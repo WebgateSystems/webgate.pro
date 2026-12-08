@@ -7,9 +7,8 @@ abort('The Rails environment is running in production mode!') if Rails.env.produ
 require 'rspec/rails'
 
 require 'capybara/rspec'
-require 'sidekiq/testing'
-
-Sidekiq::Testing.inline!
+require 'sidekiq'
+Sidekiq.testing!(:inline)
 
 Dir[Rails.root.join('spec/support/**/*.rb')].sort.each { |f| require f }
 
@@ -41,15 +40,6 @@ if defined?(CarrierWave)
       end
     end
   end
-end
-
-# Suppress ImageMagick deprecation warnings in tests
-if Rails.env.test?
-  Warning[:deprecated] = false
-
-  # With :imagemagick7 CLI configured in carrierwave.rb, MiniMagick should use 'magick' command
-  # which doesn't produce deprecation warnings. If warnings still appear from ImageMagick,
-  # they can be safely ignored in test environment as they don't affect functionality.
 end
 
 RSpec.configure do |config|
@@ -86,7 +76,7 @@ RSpec.configure do |config|
   end
 
   # Remove this line if you're not using ActiveRecord or ActiveRecord fixtures
-  config.fixture_path = Rails.root.join('spec/fixtures').to_s
+  config.fixture_paths = [Rails.root.join('spec/fixtures')]
 
   # If you're not using ActiveRecord, or you'd prefer not to run each of your
   # examples within a transaction, remove the following line or assign false
@@ -105,4 +95,11 @@ RSpec.configure do |config|
   config.order = 'random'
 
   config.infer_spec_type_from_file_location!
+
+  config.around do |example|
+    locale = I18n.locale
+    example.run
+  ensure
+    I18n.locale = locale
+  end
 end

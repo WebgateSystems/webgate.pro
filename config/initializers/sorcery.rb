@@ -14,10 +14,15 @@ Rails.application.config.sorcery.configure do |config|
   # config.not_authenticated_action =
 
   # When a non logged in user tries to enter a page that requires login, save
-  # the URL he wanted to reach, and send him there after login, using 'redirect_back_or_to'.
+  # the URL he wanted to reach, and send him there after login, using
+  # `redirect_to_before_login_path`.
   # Default: `true`
   #
   # config.save_return_to_url =
+
+  # Rails 7 added `redirect_back_or_to`. Leave that method to Rails and use
+  # Sorcery's `redirect_to_before_login_path` for the post-login redirect.
+  config.use_redirect_back_or_to_by_rails = true
 
   # Set domain option for cookies; Useful for remember_me submodule.
   # Default: `nil`

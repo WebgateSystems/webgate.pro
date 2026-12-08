@@ -4,7 +4,7 @@ require 'rails_helper'
 
 RSpec.describe GptTranslationRepairService do
   describe '#call' do
-    it 'disables SSL verification for the underlying Net::HTTP client' do
+    it 'verifies the TLS certificate of the OpenAI API' do
       http = instance_double(Net::HTTP, request: nil)
       allow(Net::HTTP).to receive(:new).and_return(http)
       allow(http).to receive(:use_ssl=)
@@ -24,7 +24,7 @@ RSpec.describe GptTranslationRepairService do
         target_locale: :de
       )
 
-      expect(http).to have_received(:verify_mode=).with(OpenSSL::SSL::VERIFY_NONE)
+      expect(http).to have_received(:verify_mode=).with(OpenSSL::SSL::VERIFY_PEER)
     end
   end
 end

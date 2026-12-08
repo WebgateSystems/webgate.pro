@@ -28,7 +28,7 @@ jobs:
       - name: Install Ruby and gems
         uses: ruby/setup-ruby@v1
         with:
-          ruby-version: '3.2.2'
+          ruby-version: '4.0.10'
           bundler-cache: true
       # Add or replace database setup steps here
       - name: Set up database schema
@@ -45,8 +45,12 @@ jobs:
       - name: Install Ruby and gems
         uses: ruby/setup-ruby@v1
         with:
-          ruby-version: '3.2.2'
+          ruby-version: '4.0.10'
           bundler-cache: true
       # Add or replace any other lints here
       - name: Lint Fasterer
         run: bundle exec fasterer
+      - name: Brakeman
+        run: bundle exec brakeman --quiet --no-pager --exit-on-warn --exit-on-error -i config/brakeman.ignore
+      - name: bundler-audit
+        run: bundle exec bundler-audit check --update

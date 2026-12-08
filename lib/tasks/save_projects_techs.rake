@@ -3,7 +3,7 @@ namespace :db do
   task save_projects_techs: :environment do
     array_of_hashes = []
 
-    Project.all.each do |p|
+    Project.all.find_each do |p|
       techs = []
       p.technologies.each do |t|
         techs << t.id

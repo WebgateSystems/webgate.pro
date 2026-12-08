@@ -32,8 +32,7 @@ class OpenaiChatClient
   def build_http(uri)
     http = Net::HTTP.new(uri.host, uri.port)
     http.use_ssl = true
-    # Some servers fail SSL verification due to missing CRL/CA chain (e.g. "unable to get certificate CRL").
-    http.verify_mode = OpenSSL::SSL::VERIFY_NONE
+    http.verify_mode = OpenSSL::SSL::VERIFY_PEER
     http
   end
 

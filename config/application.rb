@@ -30,8 +30,6 @@ module WebgatePro
     # config.i18n.load_path += Dir[Rails.root.join('my', 'locales', '*.{rb,yml}').to_s]
     # config.i18n.default_locale = :de
 
-    ActiveRecord.legacy_connection_handling = false
-
     config.autoload_paths << Rails.root.join('lib')
     # This app relies on classes in app/services being available during initializers.
     # Make it an explicit autoload/eager_load path.
@@ -62,3 +60,7 @@ module WebgatePro
     end
   end
 end
+
+# chosen-rails 1.10 loads its engine only for Rails 4–7, so Sprockets never
+# sees vendor/assets/javascripts and vendor/assets/stylesheets on Rails 8.
+require 'chosen-rails/engine'

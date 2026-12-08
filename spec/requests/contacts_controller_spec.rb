@@ -4,7 +4,7 @@ RSpec.describe ContactsController, type: :request do
 
     it 'is create contact' do
       post '/contacts', params: { contact: }
-      expect(response.status).to be_eql(302)
+      expect(response.status).to be(302)
     end
   end
 

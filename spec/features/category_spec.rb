@@ -7,8 +7,8 @@ describe 'Category in admin panel.' do
       'fr' => { 'name' => 'Main', 'altlink' => '/', 'description' => nil },
       'ua' => { 'name' => 'Main', 'altlink' => '/', 'description' => nil } }
   end
-  let!(:category_1) { create(:category) }
-  let!(:category_2) { create(:category) }
+  let!(:listed_category) { create(:category) }
+  let!(:another_category) { create(:category) }
 
   before do
     allow_any_instance_of(EasyAccessGpt::Translation::SingleLocale).to receive(:call).and_return(return_params)
@@ -20,8 +20,8 @@ describe 'Category in admin panel.' do
     expect(page).to have_content 'Name'
     expect(page).to have_content 'Altlink'
     expect(page).to have_content 'Created at'
-    expect(page).to have_content category_1.name
-    expect(page).to have_content category_2.name
+    expect(page).to have_content listed_category.name
+    expect(page).to have_content another_category.name
   end
 
   # it 'Try drag and drop on index' do
@@ -32,7 +32,7 @@ describe 'Category in admin panel.' do
   #   click_button 'Save'
   #   visit admin_categories_path
   #   dest_element = find('td', text: 'TestTitleLast')
-  #   source_element = find('td', text: category_2.name)
+  #   source_element = find('td', text: another_category.name)
   #   source_element.drag_to dest_element
   #   sleep 2
   #   page.all(:link, 'Show')[1].click
@@ -62,13 +62,13 @@ describe 'Category in admin panel.' do
   end
 
   # scenario 'Show should display our category information' do
-  #   click_link(category_1.name)
+  #   click_link(listed_category.name)
   #   expect(page).to have_content 'Name:'
-  #   expect(page).to have_content category_1.name
+  #   expect(page).to have_content listed_category.name
   #   expect(page).to have_content 'Altlink:'
-  #   expect(page).to have_content category_1.altlink
+  #   expect(page).to have_content listed_category.altlink
   #   expect(page).to have_content 'Description:'
-  #   expect(page).to have_content category_1.description
+  #   expect(page).to have_content listed_category.description
   # end
 
   it 'Create category should create category' do

@@ -58,7 +58,7 @@ module Admin
       @project = Project.find(project_params[:project_id])
       @project.position_position = project_params[:row_position]
       respond_to do |format|
-        @project.save! ? format.json { head :ok } : format.json { head :error }
+        @project.save!(validate: false) ? format.json { head :ok } : format.json { head :error }
         format.html
       end
     end
@@ -77,7 +77,7 @@ module Admin
                                                           technology_id: project_params[:project_technology_id])
       @technologies_project.position_position = project_params[:row_tech_position]
       respond_to do |format|
-        @technologies_project.save! ? format.json { head :ok } : format.json { head :error }
+        @technologies_project.save!(validate: false) ? format.json { head :ok } : format.json { head :error }
         format.html
       end
     end

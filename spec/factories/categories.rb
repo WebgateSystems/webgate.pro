@@ -1,7 +1,7 @@
 FactoryBot.define do
   factory :category, aliases: [:en_category] do
     name { FFaker::Lorem.characters(10) }
-    altlink { FFaker::Lorem.word }
+    sequence(:altlink) { |n| "altlink-#{n}" }
     position { 1 }
 
     factory :pl_category do

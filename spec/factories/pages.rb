@@ -1,6 +1,6 @@
 FactoryBot.define do
   factory :page, aliases: [:en_page] do
-    shortlink { FFaker::Lorem.word }
+    sequence(:shortlink) { |n| "shortlink-#{n}" }
     position { 1 }
     title { FFaker::Lorem.characters(10) }
     description { FFaker::Lorem.paragraph }

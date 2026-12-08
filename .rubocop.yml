@@ -27,6 +27,7 @@ Rails/SkipsModelValidations:
     - 'app/controllers/admin/members_controller.rb'
     - 'app/controllers/admin/projects_controller.rb'
     - 'app/controllers/admin/categories_controller.rb'
+    - 'app/controllers/admin/technology_groups_controller.rb'
     # update_all is intentionally used to update timestamps without callbacks
     - 'app/models/technology.rb'
 RSpec/MultipleExpectations:
@@ -47,7 +48,7 @@ RSpec/ExpectActual:
 RSpec/NamedSubject:
   Exclude:
     - 'spec/**/*.rb'
-RSpec/FilePath:
+RSpec/SpecFilePathFormat:
   Exclude:
     - 'spec/requests/admin/technologies_groups_controller_spec.rb'
 Metrics/AbcSize:

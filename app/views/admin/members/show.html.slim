@@ -42,7 +42,12 @@
           tbody
             - @member_links.each do |member_link|
               tr.item data-item-id="#{member_link.id}" data-parent-id="#{@member.id}"
-                td= link_to member_link.name, member_link.link
+                - url = http_url(member_link.link)
+                td
+                  - if url
+                    = link_to(member_link.name, url)
+                  - else
+                    = member_link.name
                 td= member_link.created_at.to_fs(:short)
       - else
         = t('web_app_theme.nothing')

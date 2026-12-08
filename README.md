@@ -1,9 +1,9 @@
 # webgate.pro
 
 [![CI](https://github.com/WebgateSystems/webgate.pro/actions/workflows/rubyonrails.yml/badge.svg)](https://github.com/WebgateSystems/webgate.pro/actions/workflows/rubyonrails.yml)
-![Coverage](https://img.shields.io/badge/coverage-95.4%25-brightgreen)
-[![Ruby](https://img.shields.io/badge/Ruby-3.2.2-CC342D?logo=ruby&logoColor=white)](https://www.ruby-lang.org/)
-[![Rails](https://img.shields.io/badge/Rails-7.0.10-D30001?logo=rubyonrails&logoColor=white)](https://rubyonrails.org/)
+![Coverage](https://img.shields.io/badge/coverage-95.5%25-brightgreen)
+[![Ruby](https://img.shields.io/badge/Ruby-4.0.10-CC342D?logo=ruby&logoColor=white)](https://www.ruby-lang.org/)
+[![Rails](https://img.shields.io/badge/Rails-8.1.4-D30001?logo=rubyonrails&logoColor=white)](https://rubyonrails.org/)
 [![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](https://www.gnu.org/licenses/gpl-3.0)
 
 ## About
@@ -13,7 +13,7 @@ for our internal purposes and, of course, to showcase what exactly we do and how
 
 ## Features
 
-* Modern Ruby on Rails 7.0 application with latest best practices
+* Ruby on Rails 8.1 application
 * Multilingual support (DE, EN, FR, PL, RU, UA) using Globalize gem
 * Comprehensive test coverage (over 95%) with RSpec, Capybara, and Selenium WebDriver
 * Background job processing with Sidekiq
@@ -42,8 +42,8 @@ Thanks a lot for feedback!
 The setup steps expect the following tools installed on the system:
 
 - Git
-- Ruby 3.2.2
-- Rails 7.0.10
+- Ruby 4.0.10
+- Rails 8.1.4
 - PostgreSQL 15
 - Redis 5.0.7+
 - Java 11+ (for image processing with ImageMagick)
